@@ -27,7 +27,7 @@ pnpm dev
 - `/present/` is the shared window: the stage alone. Open it from the speaker's view and share that window in your call. It follows the speaker's view, in the same browser, with no server.
 - `/script/` is the deck's `SCRIPT.md`, for questions.
 
-![The speaker's view and the shared window side by side, both on the same frame of slide 2. The speaker's view also shows the slide tabs, the controls, a progress track marking each hold, the clock, and the words to say, with the part to say now in dark text and a green arrow where the next press goes.](docs/two-windows.png)
+![The speaker's view and the shared window side by side, playing slide 2 in step. The speaker's view also shows the slide tabs, the controls, the clock, and the words to say, which scroll and darken as the scene reaches each part. → is pressed in the speaker's view, then once in the shared window, and both windows move on together.](docs/two-windows.gif)
 
 ```sh
 pnpm build
@@ -127,14 +127,23 @@ export default defineSlide(Copy, ({ copy, copyLayer }) => {
 
 ## The pictures in this README
 
-`pnpm capture` makes them again from the build, for whichever deck `DECK` names. It writes `docs/two-windows.png`, `docs/script-page.png` and `docs/demo.gif`. It steps time in the pages by hand, so every frame is exact however slowly the browser renders. It needs a Chromium for Playwright:
+`pnpm capture` makes them again from the build, for whichever deck `DECK` names. It steps time in the pages by hand, so every frame is exact however slowly the browser renders. It needs a Chromium for Playwright:
 
 ```sh
 pnpm exec playwright install chromium-headless-shell
 pnpm build && pnpm capture
 ```
 
-To change what the GIF shows, edit `DEMO` in `scripts/capture.ts`: a slide, how long to run, and when to press →.
+| Picture | Shows |
+| --- | --- |
+| `docs/demo.gif` | the single-file deck playing a slide through its holds and on to the next |
+| `docs/two-windows.gif` | the speaker's view and the shared window playing in step |
+| `docs/two-windows.png` | the same two windows, still, for anywhere a GIF won't do |
+| `docs/script-page.png` | the script page |
+
+- **Just some of them:** name them, as in `pnpm capture demo.gif`.
+- **A video:** `pnpm capture two-windows.gif --video out.mp4` also writes the two windows as a full-size MP4 at 30 frames a second, for sharing. It needs [ffmpeg](https://ffmpeg.org).
+- **What they show:** edit `DEMO`, `SYNC` and `PAIR` in `scripts/capture.ts`. Each gives a slide, how long to run, and when to press →.
 
 ## The Fóir example
 
