@@ -159,6 +159,12 @@ Its logos are the trademarks of their owners and appear only to refer to their p
 - **Archivo** and **Intel One Mono** are under the SIL Open Font License. They're in `decks/foir/fonts/`, each with its licence.
 - **Clash Display** is under the Fontshare free font licence, which doesn't allow sharing its files. The deck loads it from Fontshare's own service (see `decks/foir/theme.ts`). Where that service can't be reached, headlines fall back to the next font in the stack.
 
+## Licence
+
+MIT: see [LICENSE](LICENSE). Copy it, change it, and use it for your own talks, paid or not.
+
+The licence doesn't cover the Fóir name, logo, wordmark or cast of characters, which belong to Fóir. Swap them for your own when you make your own deck. Other companies' logos belong to their owners, and the fonts keep their own licences.
+
 ## What's next
 
 - **Fóir as a content source:** an opt-in way to keep a deck's copy and images in a Fóir project, with images served through Fóir's image CDN, and sign-in for decks that shouldn't be public. Until then, everything comes from `content.json`.
