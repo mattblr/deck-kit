@@ -1,0 +1,137 @@
+/* deck-kit: the page, the 1600x900 stage scaled to fit, the props' pinned screens, the controls and the
+   two site views. Colours and fonts are CSS variables from the deck's theme.css. */
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 var(--sans); }
+.page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; display: grid; gap: 18px; justify-items: center; }
+.frame, .ctl, .say { width: min(100%, calc((100vh - 120px) * 16 / 9)); max-width: 100%; min-width: 0; }
+.frame { aspect-ratio: 16 / 9; position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--ground); }
+.stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; overflow: hidden; }
+.contours { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--contour); stroke-width: 1.2; pointer-events: none; }
+.gl { position: absolute; inset: 0; width: 1600px; height: 900px; image-rendering: pixelated; pointer-events: none; }
+.gl.txt { image-rendering: auto; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+
+/* A headline: two lines, ink then accent. .wide spans the stage; .out hides it, for a headline that changes. */
+.hl { position: absolute; left: 100px; top: 92px; margin: 0; font: 600 80px/0.95 var(--display); letter-spacing: -0.045em; max-width: 800px; transition: opacity .45s, transform .45s; }
+.hl span { display: block; }
+.hl .ac { color: var(--accent); }
+.hl.wide { max-width: 1400px; font-size: 76px; }
+.hl.out { opacity: 0; transform: translateY(-16px); }
+
+/* A logo in a small tile. */
+.tile { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 5px; background: #fff; flex: none; }
+.tile svg { width: 17px; height: 17px; display: block; }
+.tile.codex { border-color: transparent; }
+.tile.codex svg { width: 30px; height: 30px; }
+.mark svg { width: 100%; height: auto; display: block; }
+
+/* Anything pinned onto the 3D scene (a projective transform from four corners, set each frame). */
+.ov { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.cur { display: inline-block; width: 12px; height: 24px; vertical-align: -4px; background: currentColor; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Labels that float over the scene. .plot is the small mono kind; .wrap and .ghost are quieter. */
+.tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px 0 4px; background: #fff; border: 1px solid var(--line); font: 18px var(--sans); white-space: nowrap; pointer-events: none; transition: opacity .3s; }
+.tag.wrap { color: var(--muted); background: var(--soft); }
+.tag .dot { width: 30px; height: 30px; display: grid; place-items: center; font: 600 13px var(--mono); color: var(--muted); }
+.tag.plot { padding: 0 12px; height: 34px; font: 17px var(--mono); }
+.tag.ghost { color: var(--muted); border-style: dashed; }
+
+/* The phone prop: a chat, 390 by 780. */
+.chat { width: 390px; height: 780px; overflow: hidden; background: #fff; color: var(--ink); display: flex; flex-direction: column; font: 26px/1.3 var(--sans); }
+.ch-head { flex: none; height: 70px; display: flex; align-items: center; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 22px; }
+.ch-head .conn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: #d9eedf; color: var(--accent); font: 18px var(--mono); }
+.ch-head .conn i { width: 10px; height: 10px; border-radius: 50%; background: var(--bright); }
+.thread { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 16px 18px; overflow: hidden; }
+.msg-u { align-self: flex-end; max-width: 88%; background: var(--soft); padding: 14px 18px; }
+.tool { display: flex; align-items: center; gap: 10px; font: 20px var(--mono); color: var(--muted); }
+.tool i { width: 16px; height: 16px; background: var(--bright); flex: none; }
+.tool .st { margin-left: auto; color: var(--bright); }
+.msg-a { font-size: 25px; }
+.msg-a a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.msg-a a.press { background: var(--mint); }
+.composer { flex: none; margin: 0 14px 14px; min-height: 66px; border: 1.5px solid var(--line); display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; font-size: 24px; }
+.composer .txt { flex: 1; min-width: 0; color: var(--ink); }
+.composer .ph { color: var(--faint); }
+.composer .go { width: 44px; height: 44px; flex: none; background: var(--ink); display: grid; place-items: center; }
+.composer .go svg { width: 22px; height: 22px; }
+.kbd { flex: none; height: 216px; background: var(--soft); padding: 10px 6px; display: grid; gap: 8px; align-content: start; overflow: hidden; transition: height .35s, padding .35s; }
+.kbd.away { height: 0; padding-block: 0; }
+.kr { display: flex; justify-content: center; gap: 5px; }
+.k { width: 32px; height: 40px; background: #fff; display: grid; place-items: center; font: 20px var(--sans); color: var(--ink); }
+.k.sp { width: 200px; }
+.k.hot { background: var(--accent); color: #fff; }
+
+/* The computer prop: its monitor (600 by 450) and its front panel (900 wide). */
+.crt { width: 600px; height: 450px; padding: 26px 30px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font: 23px/1.45 var(--mono); color: var(--mint); text-shadow: 0 0 6px rgba(167, 226, 182, 0.45); overflow: hidden; }
+.crt::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 4px), radial-gradient(120% 90% at 50% 50%, rgba(93,192,125,0.10), rgba(0,0,0,0.35)); }
+.crt .row { display: grid; grid-template-columns: 22px 196px minmax(0, 1fr); gap: 8px; }
+.crt .row b { font-weight: 400; color: var(--bright); }
+.crt .row span:last-child { color: #8fb79a; }
+.crt .top { color: #7d9381; margin-bottom: 8px; }
+.crt .live, .crt .live b { color: #d9f5e1; }
+.crt .idle { color: #4f6a56; }
+.front { width: 900px; height: 285px; color: var(--band-fg); }
+.front .mark { position: absolute; left: 56px; width: 220px; color: var(--band-fg); }
+.front .bay { position: absolute; left: 424px; width: 396px; display: flex; align-items: center; padding-left: 14px; font: 22px var(--mono); color: #4d6253; transition: color .25s; }
+.front .bay.on { color: var(--band-fg); }
+.front .bay.hot { color: #fff; }
+.front .bay.more.on { color: #93a496; }
+
+.fallback { position: absolute; left: 100px; bottom: 80px; font: 18px var(--sans); color: var(--muted); }
+
+/* Below the stage: slide tabs, the speaker's controls and words. */
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.ctl button { height: 38px; padding: 0 16px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: 500 15px var(--sans); cursor: pointer; }
+.ctl button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.ctl button.tab { background: transparent; color: var(--muted); border-color: var(--line); }
+.ctl button.tab[aria-current="true"] { background: var(--soft); color: var(--ink); border-color: var(--ink); }
+.ctl button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ctl button:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+.ctl .keys { margin-left: auto; font: 14px var(--mono); color: var(--faint); }
+.track { flex: 1 1 200px; min-width: 120px; height: 4px; background: var(--line); position: relative; }
+.track i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); width: 0; }
+.track b { position: absolute; top: -4px; width: 2px; height: 12px; background: var(--ink); }
+.say { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.say h2 { margin: 0; font: 600 22px/1.1 var(--display); letter-spacing: -0.02em; }
+.say p { margin: 0; max-width: 68ch; font: 18px/1.6 var(--sans); color: var(--ink); }
+.say .meta { font: 14px var(--mono); color: var(--faint); }
+@media (max-width: 700px) { .say { grid-template-columns: 1fr; } .ctl .keys { display: none; } }
+/* The speaker's words, split at each press: what's said, what's now, what's next. */
+.say .seg { transition: color .3s; }
+.say .seg.done { color: var(--faint); }
+.say .seg.later { color: var(--muted); }
+.say .press { display: inline-block; margin: 0 .2em; padding: 0 .45em; border: 1px solid var(--line); border-radius: 4px; font: 600 .62em/1.7 var(--mono); color: var(--faint); vertical-align: .15em; }
+.say .press.next { border-color: var(--accent); color: var(--accent); }
+.say .press.next.ready { background: var(--bright); border-color: var(--bright); color: #fff; }
+
+/* data-mode on <html>. present is the shared screen: the stage alone, filling the window. presenter is the
+   speaker's view: the same deck, the words beside it, and the controls. solo (no data-mode) is one page. */
+.speaker, .fs-hint { display: none; }
+html[data-mode="present"], html[data-mode="present"] body { margin: 0; height: 100%; overflow: hidden; background: var(--ground); }
+html[data-mode="present"] .page { padding: 0; height: 100vh; display: grid; place-items: center; }
+html[data-mode="present"] .frame { width: min(100vw, calc(100vh * 16 / 9)); border: 0; }
+html[data-mode="present"] .ctl, html[data-mode="present"] .say { display: none; }
+html[data-mode="present"] .fs-hint { display: flex; position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); transition: opacity .6s; }
+.fs-hint button { height: 36px; padding: 0 14px; border: 0; background: transparent; color: #fff; font: 14px var(--sans); cursor: pointer; }
+.fs-hint button + button { border-left: 1px solid rgba(255, 255, 255, .25); font-size: 18px; padding: 0 12px; }
+.fs-hint button:hover { background: var(--accent); }
+html[data-mode="present"] .fs-hint.gone { opacity: 0; pointer-events: none; }
+html[data-mode="present"].idle, html[data-mode="present"].idle * { cursor: none !important; }
+html[data-mode="presenter"] body { margin: 0; }
+html[data-mode="presenter"] .page { height: 100vh; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; justify-items: stretch; column-gap: 32px; padding-block: 16px; }
+html[data-mode="presenter"] .left { grid-column: 1; grid-row: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+html[data-mode="presenter"] .frame, html[data-mode="presenter"] .ctl, html[data-mode="presenter"] .speaker { width: 100%; }
+html[data-mode="presenter"] .speaker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font: 15px var(--sans); color: var(--muted); }
+html[data-mode="presenter"] .say { grid-column: 2; grid-row: 1; width: 100%; height: calc(100vh - 32px); overflow-y: auto; display: block; border-top: 0; padding: 0 4px 40vh 0; }
+html[data-mode="presenter"] .say h2 { font-size: 30px; margin-bottom: 16px; }
+html[data-mode="presenter"] .say p { font-size: 27px; line-height: 1.55; max-width: none; }
+html[data-mode="presenter"] .say .meta, html[data-mode="presenter"] .say p.meta { display: block; margin-top: 18px; font: 14px/1.5 var(--mono); color: var(--faint); }
+.speaker .clock { font: 600 36px/1 var(--display); letter-spacing: -0.02em; color: var(--ink); cursor: pointer; }
+.speaker .clock.over { color: #a3341c; }
+.speaker button, .speaker a { height: 38px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 15px var(--sans); text-decoration: none; cursor: pointer; }
+.speaker button:hover, .speaker a:hover { border-color: var(--accent); color: var(--accent); }
+.speaker .link { font: 14px var(--mono); }
+.speaker .link.on { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .cur { animation: none; } .kbd, .hl { transition: none; } }

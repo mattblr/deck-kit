@@ -1,0 +1,10 @@
+/* Slide 1: the title, and the tower that falls. */
+.lockup { position: absolute; left: 100px; top: 92px; display: flex; align-items: center; gap: 20px; color: var(--ink); }
+.lockup .mark { width: 150px; }
+.lockup span { font: 22px var(--sans); color: var(--muted); }
+.hl.s1 { top: 166px; font-size: 66px; max-width: 920px; }
+.sub1 { position: absolute; left: 100px; top: 318px; width: 640px; margin: 0; font: 21px/1.5 var(--sans); color: var(--muted); }
+.byline { position: absolute; left: 100px; top: 668px; display: flex; align-items: center; gap: 20px; }
+.byline img { width: 96px; height: 96px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--ground), 0 0 0 4.5px var(--line); }
+.byline b { display: block; font: 500 22px var(--sans); }
+.byline span { display: block; max-width: 560px; margin-top: 4px; font: 18px/1.45 var(--sans); color: var(--muted); }

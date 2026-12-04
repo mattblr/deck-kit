@@ -1,0 +1,8 @@
+/* Slide 3: three figures across the top. */
+.stats { position: absolute; left: 100px; top: 290px; width: 1400px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
+.stat { display: grid; gap: 6px; align-content: start; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.stat.in { opacity: 1; transform: none; }
+.stat b { font: 600 66px/1 var(--display); letter-spacing: -0.04em; color: var(--ink); }
+.stat.q b { font-size: 48px; line-height: 1.12; }
+.stat span { font: 19px/1.4 var(--sans); color: var(--ink); }
+.stat small { font: 14px var(--mono); color: var(--faint); }

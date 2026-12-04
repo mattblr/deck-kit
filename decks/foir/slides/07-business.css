@@ -1,0 +1,4 @@
+/* Slide 7: two cards, and the line about growth. */
+.hl.s7 { font-size: 60px; max-width: 880px; }
+.grow7 { position: absolute; left: 960px; top: 380px; width: 540px; margin: 0; font: 500 21px/1.4 var(--sans); color: var(--accent); text-wrap: balance; opacity: 0; transition: opacity .4s; }
+.grow7.in { opacity: 1; }

@@ -1,0 +1,9 @@
+/* Copy styles more than one slide shares. Each slide's own styles sit beside it in slides/. */
+.hl.mid { font-size: 68px; max-width: 860px; }
+
+/* Cards in the right-hand column: a short bold line, then a sentence. */
+.pair { position: absolute; left: 960px; top: 96px; width: 540px; display: grid; gap: 22px; }
+.card { display: grid; gap: 6px; align-content: start; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.card.in { opacity: 1; transform: none; }
+.card b { font: 600 34px/1.05 var(--display); letter-spacing: -0.03em; }
+.card span { font: 19px/1.4 var(--sans); color: var(--muted); }

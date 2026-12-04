@@ -1,0 +1,7 @@
+/* Slide 8: where we are, then the close. */
+.hl.s8 { font-size: 52px; max-width: 860px; }
+.pair.p8 { left: 1010px; width: 490px; gap: 16px; }
+.p8 .card b { font-size: 28px; }
+.p8 .card span { font-size: 17px; }
+.ask8 { position: absolute; left: 100px; top: 262px; width: 900px; margin: 0; font: 22px/1.45 var(--sans); color: var(--muted); text-wrap: balance; opacity: 0; transition: opacity .4s; }
+.ask8.in { opacity: 1; }

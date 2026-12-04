@@ -1,0 +1,274 @@
+{
+  "deck": {
+    "id": "foir",
+    "title": "Fóir pitch",
+    "target": 300,
+    "hint": "Click the Ormitar."
+  },
+  "slides": [
+    {
+      "id": "title",
+      "title": "Fóir",
+      "secs": 42,
+      "copy": {
+        "lockup": "/foːɾʲ/ · Irish · to help",
+        "headline": [
+          "Your agent builds the app.",
+          "Fóir runs it."
+        ],
+        "sub": "Build in Claude, ChatGPT or any agent. Fóir is the backend underneath, with sign-in, customers, permissions and payments that hold up.",
+        "byline": {
+          "name": "Matt Blair",
+          "role": "founder",
+          "bio": "15+ years in software, the last 8 running my own studio. Platforms and apps for government, finance, ecommerce and big tech, serving 5m+ monthly users.",
+          "photo": "speaker"
+        }
+      },
+      "images": {
+        "speaker": {
+          "src": "speaker.svg",
+          "alt": "Matt Blair",
+          "w": 96,
+          "h": 96
+        }
+      },
+      "say": "[Press → to start.] Hi, I'm Matt Blair. For fifteen years I've worked in software development and architecture, the last eight running a studio that builds apps for everyone from startups to enterprises. Every single one needed the same foundations: sign-in, a database, an API, rules for who sees what. Nowadays you'd think, well, an agent can just build those for me. The problem is the agent builds them from scratch in every app, a little differently each time. And unless your background is in software engineering, you can't tell whether they'll hold. Often they don't. [Press → here.] So I built Fóir, a platform that gives you everything you need to build and run your app, compatible with any coding agent you want, built correctly and with zero maintenance, so you can focus on what makes your app its own. [Press → here.]",
+      "label": "A robot agent stacks a block labelled my app's features, then users and webhooks on top, then shoves the database in underneath, and the stack falls over. It rebuilds a tall, uneven tower: database, RLS, auth, users, file storage, webhooks, cron jobs, hosting, and my app's features on top, all resting on the small RLS block. The Fóir clover then falls from above and squashes the tower flat into one platform, and the app's features burst out as small green blocks that land on top of it. The robot then spins into an Ormitar, Fóir's own character, which hops."
+    },
+    {
+      "id": "labs-race",
+      "title": "The labs race",
+      "secs": 40,
+      "copy": {
+        "headline": [
+          "Building an app went from £30,000",
+          "to a message in a chat"
+        ],
+        "headline2": [
+          "The labs are racing",
+          "to be the app builder"
+        ],
+        "facts": [
+          {
+            "logo": "claude",
+            "text": "Claude Code passed $2.5bn a year in revenue.",
+            "source": "Anthropic, February 2026"
+          },
+          {
+            "logo": "claude",
+            "text": "Claude plans now cover Anthropic's own coding tools. Other companies' tools are billed extra.",
+            "source": "January to April 2026"
+          },
+          {
+            "logo": "codex",
+            "text": "OpenAI builds and hosts sites straight from Codex and ChatGPT.",
+            "source": "OpenAI, June 2026"
+          }
+        ]
+      },
+      "say": "I'd bet most of you have built an app this year. Two years ago, even a basic one cost at least £30,000. Now it's a chat on your phone. [Press → here.] New models are judged on how well they code, and a whole industry, Lovable and Base44 among them, wraps those models in app builders. But the labs know their harness holds a lot of the power to code well, and you can see that in how they're restricting access outside it. This year Anthropic stopped Claude subscriptions covering anyone else's coding tools. To me that says the labs are racing to be the builder, and the wrappers are chasing them. [Press → here.] We don't want to race the labs. We want to be what their tools build on. [Press → here.]",
+      "label": "A printer prints a £30,000 quote for a basic app. An Ormitar then builds an app by typing one message into Claude on a phone. The camera rises to a race track where Claude and ChatGPT lead and Lovable and Base44 chase, and the track turns out to sit on Fóir."
+    },
+    {
+      "id": "leaks",
+      "title": "Leaks",
+      "secs": 35,
+      "copy": {
+        "headline": [
+          "Building got cheap.",
+          "Running an app safely didn't."
+        ],
+        "stats": [
+          {
+            "figure": "380,000",
+            "text": "public apps built with Lovable, Base44, Replit and Netlify",
+            "source": "RedAccess scan, May 2026"
+          },
+          {
+            "figure": "62%",
+            "text": "of AI-generated code has design flaws or known security holes",
+            "source": "Cloud Security Alliance, 2025"
+          },
+          {
+            "figure": "\"didn't even try\"",
+            "quote": true,
+            "text": "Tenzai, on security, after five coding agents built 15 apps with 69 vulnerabilities",
+            "source": "Tenzai, January 2026"
+          }
+        ]
+      },
+      "say": "Building got cheap. Running an app safely didn't. There are more apps being released every day now than ever before, and fewer people know how they actually work. One scan in May found 380,000 public apps built with these tools. [Press → here.] The Cloud Security Alliance found that 62% of AI-generated code has design flaws or known security holes. [Press → here.] And when a security firm had five coding agents build 15 apps, it said they \"didn't even try\" on security. \"Finished\" is judged now, not by thorough testing and a team of engineers, but by an AI agent desperate to please you. [Press → here.]",
+      "label": "The robot agent from slide 1 stamps out small app phones, slowly at first and then all at once, until the floor is a city of hundreds of them and the camera pulls back to show it. Then most of the apps, about six in ten, go dark one after another and start spilling pages of data, while the robot keeps smiling."
+    },
+    {
+      "id": "runs-it",
+      "title": "Fóir runs them",
+      "secs": 33,
+      "copy": {
+        "headline": [
+          "Fóir is the backend",
+          "AI-built apps run on"
+        ],
+        "lede": "Build in Claude or ChatGPT with Fóir connected. Your agent writes what makes the app different. Fóir runs the rest and keeps it up to date.",
+        "agents": [
+          {
+            "logo": "openai",
+            "name": "ChatGPT"
+          },
+          {
+            "logo": "claude",
+            "name": "Claude"
+          },
+          {
+            "logo": "claude",
+            "name": "Claude Code"
+          },
+          {
+            "logo": "codex",
+            "name": "Codex"
+          },
+          {
+            "logo": "cursor",
+            "name": "Cursor"
+          },
+          {
+            "logo": "terminal",
+            "name": "Any agent"
+          }
+        ]
+      },
+      "say": "Fóir is where those apps should run. You can build in Claude or ChatGPT connected to Fóir, as easily as in Lovable. Fóir gives you the foundations, already built and working together. If your app needs it and it's not specific to your business, we provide it. The hidden cost of an app is keeping it running, and most people who vibe code don't account for that. Fóir takes that maintenance burden off you and your agents. You look after the code that makes your app its own, and we make sure everything else works, secure and fast. [Press → here.]",
+      "label": "An Ormitar types a request into a chat on a large phone. A pulse runs down a cable to a Fóir computer behind it, whose drive bays light up one by one: sign-in, customers and teams, who sees what, files, payments, and more. The pulse runs back, the chat says the app is live, and the Ormitar taps the link, signs in with a passkey and pays, each step flashing the bay that answers it. Finally the Fóir monitor notes that you maintain only your app's code, and every bay lights."
+    },
+    {
+      "id": "company",
+      "title": "A whole company",
+      "secs": 55,
+      "copy": {
+        "headline": [
+          "From someone's first app",
+          "to every app in a company"
+        ],
+        "steps": [
+          "A first app, on what a team takes months to build",
+          "A SaaS with many customers, each kept apart",
+          "A whole company: every agent in its own sandbox, with Fóir as its platform team"
+        ],
+        "leak": {
+          "figure": "1 in 10",
+          "text": "Lovable apps in one scan let anyone read their data.",
+          "source": "CVE-2025-48757, 2025"
+        },
+        "scale": {
+          "figure": "~13,000",
+          "text": "internal apps at Meta. Most companies don't have Meta's platform team.",
+          "source": "Meta's Astryx design system, via InfoQ, 2026"
+        }
+      },
+      "say": "The same backend grows with you. A developer's first app starts on what a whole team would take months to build. [Press → here.] If that app becomes a SaaS, selling to other businesses, each company's data has to stay apart. That's where AI-built apps leak worst: in one scan, one in ten Lovable apps let anyone read their data. On Fóir, keeping customers apart is built in, even for the most complex hierarchies in SaaS. [Press → here.] And inside a company, where non-technical staff are now building their own apps, that isolation is the most important thing to get right from the start. Meta, for example, can run about 13,000 internal AI-generated apps because it has a platform team that built the foundations they all share. Most companies don't have that team. Fóir is that platform for everyone else: one place to govern every app, no matter who builds it, even down to giving an agent its own sandbox. [Press → here.]",
+      "label": "A small Fóir slab holds one app, and people walk in through a sign-in arch. The slab grows to hold a second customer, a wall rises between the two, and a person from one company bumps into it trying to reach the other's records. The camera pulls back as the slab grows into a whole company: four departments, each with an agent building a tool inside its own sandbox box, while Fóir, the platform team, watches from a lookout at the front, sweeping a light across every sandbox in turn."
+    },
+    {
+      "id": "alternatives",
+      "title": "Alternatives",
+      "secs": 40,
+      "copy": {
+        "headline": [
+          "Why not the alternatives,",
+          "or the labs themselves?"
+        ],
+        "items": [
+          {
+            "logos": [
+              "lovable"
+            ],
+            "name": "Lovable, Base44",
+            "text": "A builder on top of a backend their agent still has to wire up, in every app. Every change is a paid prompt."
+          },
+          {
+            "logos": [
+              "supabase",
+              "firebase",
+              "convex"
+            ],
+            "name": "Supabase, Firebase, Convex",
+            "text": "Parts. Your agent still writes every access rule, in every app."
+          },
+          {
+            "logos": [
+              "claude",
+              "openai"
+            ],
+            "name": "The labs",
+            "text": "Fine for a prototype. With real customers, everyone using an app built in Claude has to sign in with Claude."
+          },
+          {
+            "logos": [
+              "foir"
+            ],
+            "name": "Fóir",
+            "text": "The whole backend, run for you, under whichever agent you pick."
+          }
+        ]
+      },
+      "say": "So why not the alternatives? Lovable and Base44 are builders sitting on top of a backend, and their agent still has to write the code that wires it up, in every app. And every change is a paid prompt. [Press → here.] Supabase, Firebase and Convex sell parts: a database, sign-in, functions. Your agent still writes every access rule in every app, and someone has to keep those rules working. [Press → here.] And the labs? Their business is the model, and what they host is built to keep you on their subscription. That's fine for a prototype. But a real business can't ask its customers to sign in with Claude to use its app. [Press → here.] Fóir is the whole backend, run for you, under whichever agent you pick. [Press → here.]",
+      "label": "The camera travels along four small scenes. A robot feeds a coin into a glass case for every change to the app sealed inside, labelled paid prompt. A robot unpacks database, sign-in and functions blocks from a flat-pack box and stacks them, with an access rules block still missing above. At a gate marked sign in with Claude, the maker walks through, fine for a prototype, then real customers queue and most are turned away. On the Fóir clover, people walk straight up to the app, with any agent beside it."
+    },
+    {
+      "id": "business",
+      "title": "The business",
+      "secs": 37,
+      "copy": {
+        "headline": [
+          "Agents build on your AI plan.",
+          "We charge for running it."
+        ],
+        "cards": [
+          {
+            "title": "We don't resell tokens.",
+            "text": "App builders pay for every prompt. On Fóir, the building runs on the customer's own Claude or ChatGPT."
+          },
+          {
+            "title": "One plan for all your apps.",
+            "text": "Each one is kept apart, with its own data and people. You pay for the records they hold and the people who sign in. Free to start, Pro is £99 a month."
+          }
+        ],
+        "close": "Every app an agent builds is one more backend for us to run."
+      },
+      "say": "When anyone's agent can build an app, the hard part is running it safely, and that's what we charge for. App builders resell model tokens, so every prompt costs them money. [Press → here.] On Fóir, the building runs on your own subscription, be that Claude, ChatGPT or Cursor, so it costs us nothing. A company runs all its apps on one plan, each kept apart with its own data and people, and pays for what they use: the records they hold and the people who sign in. [Press → here.] So every app an agent builds grows an account we already have, and our revenue follows the number of apps, which is far bigger than the number of developers. [Press → here.]",
+      "label": "On the left, a robot shovels coins into a furnace labelled model tokens, and only about a third come out the other side. On the right, apps stand on the Fóir clover, each with a meter rising, while a cable from the customer's own Claude or ChatGPT does the building. Then more and more apps appear across the clover, each with its own meter, all on one plan."
+    },
+    {
+      "id": "where-we-are",
+      "title": "Where we are",
+      "secs": 31,
+      "copy": {
+        "headline": [
+          "Fóir already runs real apps.",
+          "And a company pays us to run theirs."
+        ],
+        "headline2": [
+          "Build with the agent you already have.",
+          "Fóir runs what it builds."
+        ],
+        "cards": [
+          {
+            "title": "Battle-tested on real apps.",
+            "text": "A social app on the App Store, a preorder app on the Shopify App Store, a translation portal a global fashion brand paid for, and an ecommerce site."
+          },
+          {
+            "title": "A company that pays.",
+            "text": "Its staff built their apps in ChatGPT. Fóir runs them for everyone there."
+          },
+          {
+            "title": "Founders who need it.",
+            "text": "Founders at every stage of building, and every one had holes they couldn't see."
+          }
+        ],
+        "ask": "Next: win the first customers while the default is still being decided."
+      },
+      "say": "Fóir is battle-tested on real apps, live on the App Stores and in use by real businesses. [Press → here.] We have one paying company on board, running the apps its staff build in ChatGPT. [Press → here.] I've spoken to countless founders at every stage of their app development, and they all had holes they couldn't see. [Press → here.] Right now, the default place AI-built apps run is being decided. I want to win those first customers while it's still open, with your help, having them build with the agents they already have, running on Fóir.",
+      "label": "Four kinds of app land on the Fóir clover: an ecommerce site, a translation portal, a Shopify app and a social app. Then an office rises in the middle of the clover, and three apps fly over from ChatGPT on a phone to the office, lighting its windows one by one. Its staff step out front, and a coin spins over the roof to show it pays. Then two founders walk over from a phone running Claude, each carrying a prototype that leaks pages into the air; their prototypes hop onto the clover and the leaks stop. At the close, the camera pulls back while an agent keeps building at the ChatGPT phone and pulses run along wires from both phones to the clover."
+    }
+  ]
+}

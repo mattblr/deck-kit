@@ -1,0 +1,20 @@
+/* The script page. Its fonts and colours come from the deck's theme.css. */
+body { background: var(--ground); color: var(--ink); font: 18px/1.6 var(--sans); }
+.wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; max-width: 1180px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right, 0px)) 120px max(16px, env(safe-area-inset-left, 0px)); }
+nav { position: sticky; top: 24px; align-self: start; display: grid; gap: 6px; font: 15px/1.35 var(--sans); }
+nav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 1px solid var(--line); }
+nav a:hover { color: var(--accent); }
+main { min-width: 0; max-width: 76ch; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: 40px; }
+h2 { font-size: 30px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+h3 { font-size: 22px; margin-top: 32px; }
+a { color: var(--accent); }
+blockquote { margin: 16px 0; padding: 12px 20px; background: #fff; border-left: 3px solid var(--accent); font-size: 19px; }
+blockquote p { margin: 0; }
+code { font: 0.88em var(--mono); background: var(--soft); padding: 1px 4px; }
+table { border-collapse: collapse; display: block; overflow-x: auto; font-size: 16px; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+li { margin: 4px 0; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav { position: static; } }

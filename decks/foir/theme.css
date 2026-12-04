@@ -1,0 +1,22 @@
+/* Fóir's look, from foir.io: a green-grey ground, Clash Display headlines, Archivo for reading, Intel One
+   Mono for anything a machine says. Clash Display's licence doesn't allow shipping its files, so deck.js
+   loads it from Fontshare's own service; the other two are under the SIL Open Font License (fonts/). */
+@font-face { font-family: 'Archivo'; src: url('./fonts/Archivo-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Intel One Mono'; src: url('./fonts/IntelOneMono-Variable.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: block; }
+:root {
+  color-scheme: light;
+  --ground: #f2f3ee;
+  --ink: #0f1a13;
+  --muted: #5a6558;
+  --faint: #8a9488;
+  --line: #d8ddd2;
+  --soft: #e8ebe3;
+  --accent: #22583a;
+  --bright: #00a152;
+  --mint: #a7e2b6;
+  --band-fg: #e6eee7;
+  --contour: rgba(34, 88, 58, 0.16);
+  --display: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  --sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Intel One Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

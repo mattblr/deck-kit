@@ -1,0 +1,14 @@
+/* Slide 5: the steps, the figures, and the strip along the slab. */
+.steps { position: absolute; left: 960px; top: 100px; width: 540px; margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.steps li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 14px; align-items: baseline; font: 22px/1.35 var(--sans); color: var(--faint); transition: color .3s; }
+.steps li::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--line); transition: background .3s; }
+.steps li.on { color: var(--ink); }
+.steps li.on::before { background: var(--bright); }
+.steps li.past { color: var(--muted); }
+.steps li.past::before { background: var(--accent); }
+.stat5 { position: absolute; left: 960px; top: 300px; width: 540px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 18px; align-items: center; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.stat5.in { opacity: 1; transform: none; }
+.stat5 b { grid-row: span 2; font: 600 62px/1 var(--display); letter-spacing: -0.04em; }
+.stat5 span { font: 19px/1.35 var(--sans); }
+.stat5 small { font: 14px var(--mono); color: var(--faint); }
+.strip { width: 700px; height: 40px; display: flex; align-items: center; justify-content: center; font: 22px var(--mono); color: var(--band-fg); white-space: nowrap; }
