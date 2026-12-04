@@ -16,7 +16,7 @@ The example deck is the pitch for [Fóir](https://foir.io), the backend AI-built
 
 ## Quick start
 
-Needs Node 22.18 or later.
+Needs Node 22.18 or later, and pnpm. Make your own copy with **Use this template** on [deck-kit's GitHub page](https://github.com/mattblr/deck-kit), choosing Private if your notes shouldn't be public (see [Keep your notes private](#keep-your-notes-private)). Then clone it and run:
 
 ```sh
 pnpm install
@@ -54,12 +54,15 @@ pnpm build
 
 ## Make your own deck
 
+The quickest way is to open your copy in [Claude Code](https://claude.com/claude-code) and give it your talking points and how long you have. `CLAUDE.md` tells it how a deck is made here, and it plans the slides with you before building any scenes.
+
+By hand, copy the example and point the build at your copy:
+
 ```sh
 cp -r decks/foir decks/mine
-DECK=mine pnpm dev
 ```
 
-Then change, in `decks/mine/`:
+Set `DECK` in `vite.config.ts` to `'mine'` (or run a single command with `DECK=mine pnpm dev`). Then change, in `decks/mine/`:
 
 1. `content.json`: the deck's title, target time and, for each slide, its words on screen (`copy`), images, what you say and a description of the scene for screen readers.
 2. `slides/`: one TypeScript file per slide, building its scene, with its styles beside it.
@@ -67,6 +70,13 @@ Then change, in `decks/mine/`:
 4. `theme.css` and `theme.ts`: fonts and colours.
 5. `brand.ts`, `assets/`, `images/`: your logos, characters, marks and pictures.
 6. `SCRIPT.md`: your notes for questions.
+
+Keep `decks/foir` while you work: its slides are the examples `CLAUDE.md` points to. The Fóir name, logo, wordmark and characters aren't yours to reuse (see [Licence](#licence)), so draw your own cast in `brand.ts`. A character is just an outline in a 100 by 100 box and two colours.
+
+## Keep your notes private
+
+- **Your repo:** anything in a public repo is public, including `SCRIPT.md` and the words to say in `content.json`. If they hold anything private, make your copy private.
+- **Your site:** the build holds every word of the deck, so anyone who can open the site can read the words to say and, at `/script/`, your `SCRIPT.md`. Host it where only you can reach it, or take private notes out before you deploy.
 
 ## How a deck is put together
 

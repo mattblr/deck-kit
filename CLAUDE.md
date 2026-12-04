@@ -10,6 +10,13 @@ deck-kit makes talks where each slide is a small three.js scene that acts out on
 - **Check your work.** `pnpm typecheck` and `pnpm build` must both pass before you call anything done.
 - **Keep the engine general.** Put a deck's brand, words and scenes in `decks/<name>/`, never in `engine/`. A prop goes in `engine/props/` only when another deck could use it as it is.
 
+## Starting a new deck
+
+1. **Plan with the speaker first.** Ask for their talking points, audience and time if you don't have them. Propose the slides, each with its one idea, the picture that acts it out and the words to say, and agree them before building any scene.
+2. **Copy the example:** copy `decks/foir` to `decks/<name>` and set `DECK` in `vite.config.ts` to `'<name>'`. Leave `decks/foir` in place as a working example.
+3. **Replace everything that's Fóir's:** `content.json`, `SCRIPT.md`, `theme.ts`, `theme.css`, `brand.ts`, `assets/` and `images/`. The licence doesn't cover Fóir's name, logo, wordmark or characters, so none of them may stay. Draw the deck's own cast: a `CastMember` is an outline path in a 100 by 100 box, a body colour and an ink colour.
+4. **Rewrite `slides/` and `deck.ts`** to the plan, following the rules below.
+
 ## What a slide is
 
 - **One idea.** The speaker carries the information. The slide gives the audience a picture to remember it by.

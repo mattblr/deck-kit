@@ -12,7 +12,7 @@
    Time in the pages is stepped by hand (requestAnimationFrame, performance.now and CSS transitions all
    follow one clock), so every frame is exact however slowly the browser renders. Needs a Chromium for
    Playwright: run pnpm exec playwright install chromium-headless-shell, or set CHROMIUM to one's path.
-   DECK=name captures decks/name, like the build. */
+   It captures whichever deck was built last. */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
