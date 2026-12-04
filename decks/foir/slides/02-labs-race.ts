@@ -62,7 +62,7 @@ export default defineSlide(Copy, ({ copy, sceneLayer, copyLayer }) => {
     mesh(new RoundedBoxGeometry(0.78, 0.26, 0.46, 2, 0.08), lam(r.lab ? 0xe8ebe3 : 0x8a9488), k, [0, 0.2, 0]);
     mesh(new RoundedBoxGeometry(0.3, 0.2, 0.34, 2, 0.06), lam(r.lab ? 0xa7e2b6 : 0x5a6558), k, [-0.08, 0.38, 0]);
     for (const [x, z] of [[-0.26, -0.25], [0.26, -0.25], [-0.26, 0.25], [0.26, 0.25]] as const) { const w = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 12), lam(0x0f1a13), k, [x, 0.1, z]); w.rotation.x = Math.PI / 2; }
-    const tag = document.createElement('div'); tag.className = `tag${r.lab ? '' : ' wrap'}`;
+    const tag = document.createElement('div'); tag.className = `tag${r.lab ? '' : ' wrap'}`; tag.style.opacity = '0';
     tag.innerHTML = `${r.logo ? `<span class="tile">${logo(r.logo)}</span>` : '<span class="dot">B44</span>'}${r.name}`;
     sceneLayer.appendChild(tag);
     return { ...r, k, tag };

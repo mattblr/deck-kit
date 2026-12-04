@@ -53,7 +53,8 @@ export function offsetIn(el: HTMLElement, root: HTMLElement): StagePoint {
 
 /** Labels that float over the scene. tagger(layer) returns tag(html, cls), which adds one to the layer. */
 export const tagger = (layer: HTMLElement) => (html: string, cls = 'tag plot'): HTMLDivElement => {
-  const el = document.createElement('div'); el.className = cls; el.innerHTML = html; layer.appendChild(el); return el;
+  // Hidden until placed, or it shows at the stage's corner on the first frame.
+  const el = document.createElement('div'); el.className = cls; el.innerHTML = html; el.style.opacity = '0'; layer.appendChild(el); return el;
 };
 export type Place = (el: HTMLElement, p: Vec3, on: boolean, dy?: number) => void;
 /** placer(cam, obj) returns place(el, [x, y, z], on, dy): it centres el over that point in obj's space,

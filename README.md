@@ -4,6 +4,8 @@ Talks where each slide is a small 3D scene that acts out one idea while you spea
 
 The example deck is the pitch for [Fóir](https://foir.io), the backend AI-built apps run on. Copy it, swap the content and the scenes, and keep the engine.
 
+![A slide of the example deck playing. A quote for £30,000 prints while a character types "Build me a booking app" into a chat on a phone, and the scene holds. → moves on: the camera rises over a race between the AI labs and the app builders, and holds again. → raises the track onto Fóir, and → once more starts the next slide.](docs/demo.gif)
+
 ## The idea
 
 - **The slide is the hook, you are the information.** A slide shows a two-line headline and at most a figure or two. The scene acts out what you're saying: a tower of backend blocks falls over, a city of apps starts leaking, a robot feeds coins into a furnace. People remember the picture and listen to you for the detail.
@@ -14,7 +16,7 @@ The example deck is the pitch for [Fóir](https://foir.io), the backend AI-built
 
 ## Quick start
 
-Needs Node 22 or later.
+Needs Node 22.18 or later.
 
 ```sh
 pnpm install
@@ -24,6 +26,8 @@ pnpm dev
 - `/` is the speaker's view: the stage, the words to say, the controls and a clock.
 - `/present/` is the shared window: the stage alone. Open it from the speaker's view and share that window in your call. It follows the speaker's view, in the same browser, with no server.
 - `/script/` is the deck's `SCRIPT.md`, for questions.
+
+![The speaker's view and the shared window side by side, both on the same frame of slide 2. The speaker's view also shows the slide tabs, the controls, a progress track marking each hold, the clock, and the words to say, with the part to say now in dark text and a green arrow where the next press goes.](docs/two-windows.png)
 
 ```sh
 pnpm build
@@ -43,6 +47,9 @@ pnpm build
 
 - **The words:** what you've said fades, the part to say now is dark, and the next → lights green when the scene is waiting for you.
 - **The clock:** it starts on the first →, turns red past your target time, and resets when you click it.
+- **The script:** during questions, the script page lists your notes' sections down the side.
+
+![The script page: the sections of SCRIPT.md listed on the left, and the notes on the right.](docs/script-page.png)
 - **Reduced motion:** with it set in the system, every slide shows its finished picture.
 
 ## Make your own deck
@@ -82,6 +89,7 @@ decks/foir/             the example deck
   brand.ts assets/      logos, the cast, the wordmark, the ground's contour lines
   SCRIPT.md             notes for questions (a placeholder here)
 index.html  present/  script/  deck.html   the four pages
+scripts/capture.ts      the pictures in this README
 ```
 
 ## Writing a slide
@@ -116,6 +124,17 @@ export default defineSlide(Copy, ({ copy, copyLayer }) => {
 - **Two layers:** a slide writes into `copyLayer`, which sits over everything, and `sceneLayer`, for HTML pinned to the scene, which the cast draws over.
 - **Images:** `img(key)` gives a slide one of its images from `content.json`, with its URL resolved.
 - **Timing:** each `[Press → here.]` in the slide's `say` text is a hold, in order. A `say` that starts with `[Press → to start.]` waits on the first frame.
+
+## The pictures in this README
+
+`pnpm capture` makes them again from the build, for whichever deck `DECK` names. It writes `docs/two-windows.png`, `docs/script-page.png` and `docs/demo.gif`. It steps time in the pages by hand, so every frame is exact however slowly the browser renders. It needs a Chromium for Playwright:
+
+```sh
+pnpm exec playwright install chromium-headless-shell
+pnpm build && pnpm capture
+```
+
+To change what the GIF shows, edit `DEMO` in `scripts/capture.ts`: a slide, how long to run, and when to press →.
 
 ## The Fóir example
 

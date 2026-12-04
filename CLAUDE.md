@@ -62,6 +62,7 @@ deck-kit makes talks where each slide is a small three.js scene that acts out on
 - Check that the number of holds matches the `[Press →]` marks.
 - Check the end picture, and the slide with reduced motion set.
 - Check that the pointer turns the scene and clicking a character makes it hop.
+- When a change shows in the README's pictures, run `pnpm build && pnpm capture` to make them again.
 
 ## Keep private things private
 
